@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Maison Boiteau – Rapport d'Analyse</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --cream: #f5f0e8;
+      --gold: #b8922a;
+      --gold-light: #d4aa4a;
+      --burgundy: #5c1a1a;
+      --dark: #1a1410;
+      --text: #2c2218;
+    }
+
+    body {
+      background: var(--cream);
+      color: var(--text);
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 300;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* Grain overlay */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 100;
+      opacity: 0.4;
+    }
+
+    header {
+      width: 100%;
+      padding: 48px 40px 32px;
+      text-align: center;
+      border-bottom: 1px solid rgba(184,146,42,0.3);
+      position: relative;
+    }
+
+    .ornament {
+      color: var(--gold);
+      font-size: 1.2rem;
+      letter-spacing: 0.4em;
+      margin-bottom: 16px;
+      opacity: 0.7;
+    }
+
+    h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.8rem, 4vw, 3rem);
+      font-weight: 300;
+      color: var(--burgundy);
+      letter-spacing: 0.05em;
+      line-height: 1.2;
+    }
+
+    h1 em {
+      font-style: italic;
+      color: var(--gold);
+    }
+
+    .subtitle {
+      margin-top: 10px;
+      font-size: 0.7rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--text);
+      opacity: 0.5;
+    }
+
+    .meta-bar {
+      display: flex;
+      justify-content: center;
+      gap: 40px;
+      padding: 20px 40px;
+      border-bottom: 1px solid rgba(184,146,42,0.15);
+      flex-wrap: wrap;
+    }
+
+    .meta-item {
+      text-align: center;
+    }
+
+    .meta-label {
+      font-size: 0.6rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      opacity: 0.45;
+      margin-bottom: 4px;
+    }
+
+    .meta-value {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1rem;
+      color: var(--burgundy);
+    }
+
+    .vins-grid {
+      display: flex;
+      gap: 1px;
+      justify-content: center;
+      padding: 28px 40px;
+      border-bottom: 1px solid rgba(184,146,42,0.15);
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .vin-tag {
+      padding: 6px 18px;
+      border: 1px solid var(--gold);
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 400;
+    }
+
+    .vin-tag.rouge {
+      border-color: var(--burgundy);
+      color: var(--burgundy);
+    }
+
+    .pdf-container {
+      width: 100%;
+      max-width: 900px;
+      padding: 32px 24px;
+      flex: 1;
+    }
+
+    .pdf-frame-wrapper {
+      border: 1px solid rgba(184,146,42,0.25);
+      box-shadow: 0 8px 40px rgba(92,26,26,0.08), 0 2px 8px rgba(0,0,0,0.04);
+      background: white;
+      position: relative;
+    }
+
+    .pdf-frame-wrapper::before {
+      content: '';
+      position: absolute;
+      inset: -1px;
+      border: 1px solid rgba(184,146,42,0.1);
+      pointer-events: none;
+    }
+
+    iframe {
+      width: 100%;
+      height: 80vh;
+      min-height: 600px;
+      border: none;
+      display: block;
+    }
+
+    .pdf-fallback {
+      display: none;
+      text-align: center;
+      padding: 60px 20px;
+    }
+
+    .download-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 20px;
+      padding: 14px 32px;
+      background: var(--burgundy);
+      color: var(--cream);
+      text-decoration: none;
+      font-size: 0.7rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      transition: background 0.3s;
+    }
+
+    .download-btn:hover { background: var(--gold); }
+
+    footer {
+      width: 100%;
+      padding: 24px 40px;
+      text-align: center;
+      border-top: 1px solid rgba(184,146,42,0.2);
+      margin-top: 16px;
+    }
+
+    .footer-text {
+      font-size: 0.6rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      opacity: 0.35;
+    }
+
+    @media (max-width: 600px) {
+      header { padding: 32px 20px 24px; }
+      .pdf-container { padding: 20px 12px; }
+      iframe { height: 70vh; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="ornament">✦ &nbsp; ✦ &nbsp; ✦</div>
+    <h1>Maison <em>Boiteau</em></h1>
+    <p class="subtitle">Rapport d'Analyses Œnologiques · Millésime 2024</p>
+  </header>
+
+  <div class="meta-bar">
+    <div class="meta-item">
+      <div class="meta-label">Laboratoire</div>
+      <div class="meta-value">Mornet Œnologie</div>
+    </div>
+    <div class="meta-item">
+      <div class="meta-label">Date d'analyse</div>
+      <div class="meta-value">11 mars 2026</div>
+    </div>
+    <div class="meta-item">
+      <div class="meta-label">Rapport n°</div>
+      <div class="meta-value">2601206</div>
+    </div>
+  </div>
+
+  <div class="vins-grid">
+    <span class="vin-tag">Chardonnay 2024</span>
+    <span class="vin-tag">Sauvignon 2024</span>
+    <span class="vin-tag rouge">Le Chêne 2024</span>
+  </div>
+
+  <div class="pdf-container">
+    <div class="pdf-frame-wrapper">
+      <iframe 
+        src="rapport-analyse.pdf" 
+        title="Rapport d'analyse – Maison Boiteau 2024"
+        onerror="this.style.display='none'; document.querySelector('.pdf-fallback').style.display='block'">
+      </iframe>
+      <div class="pdf-fallback">
+        <p style="font-family:'Cormorant Garamond',serif; font-size:1.2rem; color:var(--burgundy)">
+          Le rapport est disponible en téléchargement
+        </p>
+        <a class="download-btn" href="rapport-analyse.pdf" download>
+          ↓ &nbsp; Télécharger le rapport
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <p class="footer-text">Maison Boiteau · Saint Dizan du Gua · 17240 · Charente-Maritime</p>
+  </footer>
+
+</body>
+</html>
